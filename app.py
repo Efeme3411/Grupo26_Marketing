@@ -143,9 +143,27 @@ st.markdown(f"""
         transform: translateX(4px);
     }}
     
-    .stButton button {{
-        border-radius: 8px;
-        font-weight: 500;
+    /* Main content buttons styling (perfect visibility) */
+    div[data-testid="stAppViewContainer"] div[data-testid="stButton"] button {{
+        background-color: {GREEN_LIGHT} !important;
+        color: white !important;
+        border: 1px solid {GREEN_LIGHT} !important;
+        font-weight: 600 !important;
+        padding: 0.5rem 1.5rem !important;
+        transition: all 0.2s ease !important;
+        border-radius: 8px !important;
+    }}
+    div[data-testid="stAppViewContainer"] div[data-testid="stButton"] button:hover {{
+        background-color: {GREEN_DARK} !important;
+        border-color: {GREEN_DARK} !important;
+        color: white !important;
+        box-shadow: 0 4px 10px rgba(30, 57, 50, 0.2) !important;
+    }}
+    div[data-testid="stAppViewContainer"] div[data-testid="stButton"] button:disabled {{
+        background-color: #e0dbd3 !important;
+        color: #a09b93 !important;
+        border-color: #e0dbd3 !important;
+        cursor: not-allowed !important;
     }}
     
     .slide-counter {{
@@ -286,8 +304,9 @@ st.markdown(f"""
 # =========================================================
 # DATOS (Carga dinámica de outputs con fallback hardcoded)
 # =========================================================
-clientes_path = Path("outputs/clientes_segmentados.csv")
-afinidad_path = Path("outputs/tabla_afinidad.csv")
+SCRIPT_DIR = Path(__file__).parent.resolve()
+clientes_path = SCRIPT_DIR / "outputs" / "clientes_segmentados.csv"
+afinidad_path = SCRIPT_DIR / "outputs" / "tabla_afinidad.csv"
 
 if clientes_path.exists() and afinidad_path.exists():
     # Carga dinámica desde los archivos exportados por el Notebook Trabajo2_Starbucks_FINAL_2.ipynb
@@ -660,6 +679,7 @@ elif slide == 5:
                      color_discrete_map=PALETA_RFM)
         fig.update_traces(textinfo="label+percent", textfont_size=12)
         fig.update_layout(
+            template="plotly_white",
             showlegend=False,
             margin=dict(t=20, b=20, l=20, r=20),
             paper_bgcolor="rgba(0,0,0,0)",
@@ -687,6 +707,7 @@ elif slide == 5:
             marker=dict(size=14),
         ))
     fig2.update_layout(
+        template="plotly_white",
         yaxis=dict(
             title="Valor normalizado [0,1]", 
             range=[-0.05, 1.1],
@@ -738,6 +759,7 @@ elif slide == 6:
         )
         fig.update_traces(texttemplate="%{text}%", textposition="outside")
         fig.update_layout(
+            template="plotly_white",
             showlegend=False,
             paper_bgcolor="rgba(0,0,0,0)",
             plot_bgcolor="rgba(0,0,0,0)",
@@ -836,6 +858,7 @@ elif slide == 8:
         labels=dict(x="Comportamiento RFM", y="Perfil Sociodemográfico", color="% mercado"),
     )
     fig.update_layout(
+        template="plotly_white",
         paper_bgcolor="rgba(0,0,0,0)",
         plot_bgcolor="rgba(0,0,0,0)",
         font=dict(family="Inter, sans-serif", color=NEUTRAL_DARK),
@@ -855,6 +878,7 @@ elif slide == 8:
     )
     fig2.update_traces(texttemplate="%{text}%", textposition="outside")
     fig2.update_layout(
+        template="plotly_white",
         paper_bgcolor="rgba(0,0,0,0)",
         plot_bgcolor="rgba(0,0,0,0)",
         font=dict(family="Inter, sans-serif", color=NEUTRAL_DARK),
@@ -888,6 +912,7 @@ elif slide == 9:
         labels=dict(x="Variable de experiencia", y="Segmento", color="Índice (base 100)"),
     )
     fig.update_layout(
+        template="plotly_white",
         paper_bgcolor="rgba(0,0,0,0)",
         plot_bgcolor="rgba(0,0,0,0)",
         font=dict(family="Inter, sans-serif", color=NEUTRAL_DARK),
@@ -922,7 +947,7 @@ elif slide == 10:
         ]
     )
     
-    data_path = Path("outputs/clientes_segmentados.csv")
+    data_path = SCRIPT_DIR / "outputs" / "clientes_segmentados.csv"
     if not data_path.exists():
         st.warning("⚠️ Los archivos de datos complementarios no están generados en `/outputs`. Asegúrate de que el notebook se haya ejecutado por completo.")
     else:
@@ -950,6 +975,7 @@ elif slide == 10:
                 labels={'Nombre_Socio': 'Cluster Sociodemográfico', 'Porcentaje': '% dentro del cluster'}
             )
             fig.update_layout(
+                template="plotly_white",
                 paper_bgcolor="rgba(0,0,0,0)",
                 plot_bgcolor="rgba(0,0,0,0)",
                 font=dict(family="Inter, sans-serif", color=NEUTRAL_DARK),
@@ -980,6 +1006,7 @@ elif slide == 10:
                 labels={"Nombre_RFM": "Cluster RFM", var_rfm: f"Valor de {var_rfm}"}
             )
             fig.update_layout(
+                template="plotly_white",
                 paper_bgcolor="rgba(0,0,0,0)",
                 plot_bgcolor="rgba(0,0,0,0)",
                 font=dict(family="Inter, sans-serif", color=NEUTRAL_DARK),
@@ -1030,6 +1057,7 @@ elif slide == 10:
                 ))
                 
             fig.update_layout(
+                template="plotly_white",
                 polar=dict(
                     radialaxis=dict(
                         visible=True,
@@ -1091,6 +1119,7 @@ elif slide == 10:
             ))
             
             fig.update_layout(
+                template="plotly_white",
                 paper_bgcolor="rgba(0,0,0,0)",
                 font=dict(family="Inter, sans-serif", color=NEUTRAL_DARK),
                 height=600,
