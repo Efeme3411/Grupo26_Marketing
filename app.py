@@ -450,8 +450,8 @@ with st.sidebar:
             go_to(i)
             st.rerun()
     st.markdown("---")
-    st.markdown("**Marketing · 2026-1**")
-    st.markdown("Prof. Juan Carlos Caro")
+    st.markdown("**Marketing · Grupo 26**")
+    st.markdown("Prof. Juan Carlos Caro · 2026-1")
 
 slide = st.session_state.slide
 
@@ -476,7 +476,8 @@ if slide == 0:
         <hr style='max-width: 200px; margin: 2rem auto;'>
         <p class='footer-portada'>
             Universidad de Concepción · Facultad de Ingeniería<br>
-            Departamento de Ingeniería Industrial · 2026-1<br>
+            Departamento de Ingeniería Industrial<br>
+            Asignatura: Marketing · Grupo 26 · 2026-1<br>
             Profesor: Juan Carlos Caro
         </p>
     </div>
