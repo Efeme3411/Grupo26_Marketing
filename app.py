@@ -450,7 +450,7 @@ with st.sidebar:
             go_to(i)
             st.rerun()
     st.markdown("---")
-    st.markdown("**AEM · 2026-1**")
+    st.markdown("**Marketing · 2026-1**")
     st.markdown("Prof. Juan Carlos Caro")
 
 slide = st.session_state.slide
@@ -891,8 +891,19 @@ elif slide == 9:
         ]
     )
     
-    data_path = SCRIPT_DIR / "outputs" / "clientes_segmentados.csv"
-    if not data_path.exists():
+    # Búsqueda robusta de la ruta del archivo para evitar fallos de ejecución en distintas carpetas de trabajo
+    posibles_rutas = [
+        SCRIPT_DIR / "outputs" / "clientes_segmentados.csv",
+        Path("outputs/clientes_segmentados.csv"),
+        Path("Trabajo 2.2/outputs/clientes_segmentados.csv"),
+    ]
+    data_path = None
+    for r in posibles_rutas:
+        if r.exists():
+            data_path = r
+            break
+            
+    if data_path is None:
         st.warning("⚠️ Los archivos de datos complementarios no están generados en `/outputs`. Asegúrate de que el notebook se haya ejecutado por completo.")
     else:
         df_clientes = pd.read_csv(data_path)
@@ -1251,7 +1262,7 @@ elif slide == 12:
     st.markdown(f"""
     <div style='text-align:center; padding:2rem;'>
         <h2 style='color:{GREEN_DARK};'>¿Preguntas?</h2>
-        <p class='footer-portada'>Mercado 2 · Starbucks América · AEM 2026-1</p>
+        <p class='footer-portada'>Mercado 2 · Starbucks América · Marketing 2026-1</p>
     </div>
     """, unsafe_allow_html=True)
 
