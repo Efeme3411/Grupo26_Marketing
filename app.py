@@ -426,7 +426,6 @@ SLIDES = [
     "Modelo RFM — K-Means",
     "Modelo Sociodemográfico — LCA",
     "Comparación Formal de Modelos",
-    "Matriz de Segmentos Cruzados",
     "Caracterización por Afinidad",
     "Visualizaciones Complementarias",
     "Identificación de Mercados Meta",
@@ -494,21 +493,21 @@ elif slide == 1:
 
     with col1:
         st.markdown("""
-        ### El cliente
+        ### El Desafío
 
-        Un **inversionista** evalúa abrir nuevas **franquicias de Starbucks** en
-        distintos puntos de Estados Unidos. Necesita orientación basada en datos
-        sobre tres preguntas:
+        Evaluamos la apertura de sus nuevas **franquicias de Starbucks** en distintos
+        puntos de Estados Unidos. Esta presentación entrega orientación estratégica basada
+        en datos para responder a tres interrogantes críticas para su inversión:
 
-        - ¿Quiénes son los clientes de Starbucks en EE.UU.?
-        - ¿Cuáles segmentos representan la mejor oportunidad?
-        - ¿Cómo debería posicionarse cada nueva franquicia?
+        - ¿Quiénes son sus clientes en el mercado estadounidense?
+        - ¿Qué segmentos representan su mejor oportunidad de rentabilidad?
+        - ¿Cómo debe posicionarse cada una de sus nuevas tiendas?
         """)
 
         st.markdown(f"""
         <div class='quote-block'>
-        "No basta con saber cuántas tiendas abrir. Necesitamos saber a quién apuntar
-        y con qué propuesta de valor diferenciada."
+        "No basta con saber cuántas tiendas abrir. Necesita saber a quién apuntar
+        y con qué propuesta de valor diferenciada para optimizar su inversión."
         </div>
         """, unsafe_allow_html=True)
 
@@ -687,7 +686,7 @@ elif slide == 5:
             font=dict(family="Inter, sans-serif", color=NEUTRAL_DARK),
             height=350,
         )
-        st.plotly_chart(fig, use_container_width=True)
+        st.plotly_chart(fig, use_container_width=True, theme=None)
 
     # Perfil RFM en coordenadas paralelas
     st.markdown("#### Perfil normalizado (coordenadas paralelas)")
@@ -724,7 +723,7 @@ elif slide == 5:
         margin=dict(t=20, b=20),
         legend=dict(orientation="h", yanchor="bottom", y=-0.25, xanchor="center", x=0.5),
     )
-    st.plotly_chart(fig2, use_container_width=True)
+    st.plotly_chart(fig2, use_container_width=True, theme=None)
 
 # =========================================================
 # SLIDE 6 — LCA SOCIO
@@ -770,7 +769,7 @@ elif slide == 6:
             height=400,
             margin=dict(t=20, b=20),
         )
-        st.plotly_chart(fig, use_container_width=True)
+        st.plotly_chart(fig, use_container_width=True, theme=None)
 
     st.markdown("---")
     st.markdown(f"""
@@ -836,66 +835,11 @@ elif slide == 7:
         "Su cruce genera la matriz de 9 segmentos."
     )
 
-# =========================================================
-# SLIDE 8 — MATRIZ CRUZADA
-# =========================================================
-elif slide == 8:
-    st.title("Matriz de Segmentos Cruzados")
-    st.markdown("3 perfiles sociodemográficos × 3 segmentos RFM = **9 segmentos finales**.")
-
-    # Heatmap interactivo
-    pivot = MATRIZ.pivot_table(
-        index="Socio", columns="RFM", values="Pct", fill_value=0
-    )
-    nombres_socio_map = {0: "Adultos Drive-Thru", 1: "Jóvenes Digitales", 2: "Tradicionales Presenciales"}
-    nombres_rfm_map   = {0: "Dormidos", 1: "Leales Premium", 2: "Regulares Activos"}
-    pivot.index = [nombres_socio_map[i] for i in pivot.index]
-    pivot.columns = [nombres_rfm_map[i] for i in pivot.columns]
-
-    fig = px.imshow(
-        pivot, text_auto=".1f", aspect="auto",
-        color_continuous_scale=[[0, "#ffffff"], [0.5, GOLD], [1, GREEN_DARK]],
-        labels=dict(x="Comportamiento RFM", y="Perfil Sociodemográfico", color="% mercado"),
-    )
-    fig.update_layout(
-        template="plotly_white",
-        paper_bgcolor="rgba(0,0,0,0)",
-        plot_bgcolor="rgba(0,0,0,0)",
-        font=dict(family="Inter, sans-serif", color=NEUTRAL_DARK),
-        height=400,
-        margin=dict(t=30, b=20),
-        coloraxis_colorbar=dict(title="% mercado"),
-    )
-    fig.update_traces(texttemplate="%{z:.1f}%")
-    st.plotly_chart(fig, use_container_width=True)
-
-    st.markdown("#### Ranking de los 9 segmentos por tamaño")
-    fig2 = px.bar(
-        MATRIZ.sort_values("Pct", ascending=True),
-        x="Pct", y="Nombre", orientation="h",
-        color="Pct", color_continuous_scale=[[0, GOLD], [1, GREEN_DARK]],
-        text="Pct",
-    )
-    fig2.update_traces(texttemplate="%{text}%", textposition="outside")
-    fig2.update_layout(
-        template="plotly_white",
-        paper_bgcolor="rgba(0,0,0,0)",
-        plot_bgcolor="rgba(0,0,0,0)",
-        font=dict(family="Inter, sans-serif", color=NEUTRAL_DARK),
-        xaxis=dict(gridcolor="rgba(0,0,0,0.08)"),
-        xaxis_title="% del mercado",
-        yaxis_title="",
-        height=450,
-        margin=dict(t=20, b=20, l=20, r=80),
-        showlegend=False,
-        coloraxis_showscale=False,
-    )
-    st.plotly_chart(fig2, use_container_width=True)
 
 # =========================================================
 # SLIDE 9 — AFINIDADES
 # =========================================================
-elif slide == 9:
+elif slide == 8:
     st.title("Caracterización por Índices de Afinidad")
     st.markdown(
         "Cada celda mide el **índice base 100** del segmento vs el promedio poblacional. "
@@ -919,7 +863,7 @@ elif slide == 9:
         height=500,
         margin=dict(t=30, b=20),
     )
-    st.plotly_chart(fig, use_container_width=True)
+    st.plotly_chart(fig, use_container_width=True, theme=None)
 
     st.markdown(f"""
     <div class='quote-block'>
@@ -933,7 +877,7 @@ elif slide == 9:
 # =========================================================
 # SLIDE 10 — VISUALIZACIONES COMPLEMENTARIAS
 # =========================================================
-elif slide == 10:
+elif slide == 9:
     st.title("Visualizaciones Complementarias")
     st.markdown("Análisis visual avanzado de los clusters y perfiles (Parte 11 del notebook).")
     
@@ -984,7 +928,7 @@ elif slide == 10:
                 xaxis=dict(range=[0, 100], gridcolor="rgba(0,0,0,0.08)"),
                 yaxis=dict(gridcolor="rgba(0,0,0,0.08)")
             )
-            st.plotly_chart(fig, use_container_width=True)
+            st.plotly_chart(fig, use_container_width=True, theme=None)
             st.markdown("Esta visualización nos permite ver la distribución de cada categoría sociodemográfica en los tres clusters identificados por LCA.")
             
         elif "2. Violin Plots" in opcion:
@@ -1015,7 +959,7 @@ elif slide == 10:
                 showlegend=False,
                 height=450
             )
-            st.plotly_chart(fig, use_container_width=True)
+            st.plotly_chart(fig, use_container_width=True, theme=None)
             st.markdown("A diferencia de los promedios simples, el gráfico de violín revela la distribución completa (cuartiles, densidad y valores atípicos) de cada segmento RFM.")
             
         elif "3. Radar Chart" in opcion:
@@ -1078,7 +1022,7 @@ elif slide == 10:
                 height=500,
                 legend=dict(orientation="h", yanchor="bottom", y=-0.25, xanchor="center", x=0.5)
             )
-            st.plotly_chart(fig, use_container_width=True)
+            st.plotly_chart(fig, use_container_width=True, theme=None)
             st.markdown("El radar compara los 4 segmentos cruzados más grandes de forma simultánea. Valores más cercanos al borde exterior indican un mejor comportamiento o afinidad en esa variable.")
             
         elif "4. Visualización 3D" in opcion:
@@ -1131,24 +1075,17 @@ elif slide == 10:
                 margin=dict(l=0, r=0, b=0, t=30),
                 legend=dict(orientation="h", yanchor="bottom", y=-0.1, xanchor="center", x=0.5)
             )
-            st.plotly_chart(fig, use_container_width=True)
+            st.plotly_chart(fig, use_container_width=True, theme=None)
             st.markdown("Este gráfico 3D interactivo le permite arrastrar, rotar y hacer zoom para explorar la distribución espacial tridimensional de los clientes en función de sus tres métricas de comportamiento (Recency, Frequency, Monetary). Los diamantes grandes representan los centros de gravedad de cada grupo.")
 
 # =========================================================
 # SLIDE 11 — MERCADOS META (ANTES SLIDE 10)
 # =========================================================
-elif slide == 11:
+elif slide == 10:
     st.title("Identificación de Mercados Meta")
     st.markdown("Aplicación de los **cuatro criterios STP** (Kotler) sobre los 9 segmentos.")
 
-    # Tabla de criterios
-    criterios = pd.DataFrame([
-        ["Sustancialidad", "Tamaño suficiente para justificar inversión", "≥ 7% del mercado"],
-        ["Accionabilidad", "Puede ser alcanzado con propuesta diferenciada", "Canal y mensaje identificables"],
-        ["Diferenciabilidad", "Responde distinto a acciones de marketing", "Afinidades ≠ 100"],
-        ["Rentabilidad", "Capacidad de gasto", "Monetary ≥ mediana poblacional"],
-    ], columns=["Criterio", "Definición", "Operacionalización"])
-    st.dataframe(criterios, hide_index=True, use_container_width=True)
+
 
     st.markdown("---")
     st.markdown("### Decisión final")
@@ -1201,7 +1138,7 @@ elif slide == 11:
 # =========================================================
 # SLIDE 12 — POSICIONAMIENTO (ANTES SLIDE 11)
 # =========================================================
-elif slide == 12:
+elif slide == 11:
     st.title("Estrategia de Posicionamiento")
     st.markdown("Propuesta de valor diferenciada para cada mercado meta.")
 
@@ -1250,7 +1187,7 @@ elif slide == 12:
 # =========================================================
 # SLIDE 13 — CONCLUSIONES (ANTES SLIDE 12)
 # =========================================================
-elif slide == 13:
+elif slide == 12:
     st.title("Conclusiones y Recomendaciones")
 
     st.markdown("### Hallazgos no triviales")
@@ -1301,7 +1238,7 @@ elif slide == 13:
         """)
     with col2:
         st.markdown("""
-        ### 🔜 Próximos pasos al inversionista
+        ### 🔜 Sus próximos pasos recomendados
  
         - Validar segmentación con piloto en 1-2 zonas
         - Análisis económico por ubicación (renta, foot traffic)
